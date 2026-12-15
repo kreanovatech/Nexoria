@@ -189,7 +189,7 @@ function AboutPage({ currentPath }) {
         </section>
 
         {/* Équipe */}
-        <section className="border-y border-line bg-paper py-16 sm:py-20 lg:py-24">
+        <section className="scroll-mt-24 border-y border-line bg-paper py-16 sm:py-20 lg:py-24" id="equipe">
           <div className="site-container">
             <div className="mb-12 max-w-[640px]" data-reveal>
               <p className="eyebrow mb-5 text-accent">Les personnes</p>
@@ -198,27 +198,43 @@ function AboutPage({ currentPath }) {
               </h2>
             </div>
 
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="grid gap-12 md:grid-cols-3 md:gap-8">
               {team.map((member, index) => (
                 <article
                   key={member.name}
-                  className="card p-6 sm:p-8"
+                  className="flex h-full flex-col text-center"
                   data-reveal
                   data-reveal-delay={index}
                 >
-                  <div
-                    aria-hidden="true"
-                    className="flex h-16 w-16 items-center justify-center rounded-full bg-ink text-xl font-bold text-cream"
-                  >
-                    {member.initials}
-                  </div>
-                  <h3 className="mt-6 text-[17px] font-semibold leading-[1.45]">
+                  <img
+                    src={member.photo}
+                    alt={`Portrait de ${member.name}`}
+                    className="mx-auto aspect-square w-44 rounded-full object-cover object-top sm:w-52"
+                    loading="lazy"
+                  />
+                  <h3 className="mt-7 text-[22px] font-normal leading-[1.35]">
                     {member.name}
                   </h3>
-                  <p className="mt-1 font-medium text-accent">{member.role}</p>
-                  <p className="mt-3 text-[15px] leading-[1.65] text-muted">
+                  <p className="mt-2 font-bold text-ink">{member.role}</p>
+                  <p className="mx-auto mt-5 max-w-[320px] text-[15px] leading-[1.75] text-ink">
                     {member.description}
                   </p>
+                  <div className="mt-auto flex flex-wrap justify-center gap-3 pt-7">
+                    <a
+                      href={member.portfolio}
+                      aria-label={`Portfolio de ${member.name}`}
+                      className="btn btn-primary min-h-11 px-5 text-sm"
+                    >
+                      Portfolio
+                    </a>
+                    <a
+                      href={member.linkedin}
+                      aria-label={`LinkedIn de ${member.name}`}
+                      className="btn btn-outline min-h-11 px-5 text-sm"
+                    >
+                      LinkedIn
+                    </a>
+                  </div>
                 </article>
               ))}
             </div>

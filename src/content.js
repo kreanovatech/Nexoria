@@ -69,25 +69,33 @@ export const sectors = [
   'Créateurs et marques personnelles',
 ]
 
-// Aucun fichier portrait n'existe pour l'instant dans public/ :
-// les avatars utilisent les initiales, avec le même traitement pour tout le monde.
+// Portraits dans public/ (team-esdras.webp, team-samuel.webp, team-maria.webp).
 export const team = [
   {
     name: 'Esdras Thychel MBOULOUKOUE',
-    initials: 'EM',
+    photo: '/team-esdras.webp',
     role: 'CEO',
-    description: 'Vision et pilotage de Nexoria.',
+    description:
+      'Esdras Thychel Mbouloukoue, alias KoniG.dev, est le CEO de Nexoria. Développeur freelance autodidacte basé à Brazzaville, spécialisé en développement full-stack et en intelligence artificielle, il accompagne les entreprises dans leur transformation digitale. Il conçoit des agents IA et des automatisations pour simplifier le quotidien, des sites vitrines pour présenter une activité, des applications sur mesure et des interfaces soignées — des solutions utiles, simples et pensées pour durer.',
+    portfolio: '#',
+    linkedin: '#',
   },
   {
     name: 'Samuel YOKA',
-    initials: 'SY',
+    photo: '/team-samuel.webp',
     role: 'Directeur technique',
-    description: 'Solutions web, mobile et automatisations.',
+    description:
+      'Directeur technique de Nexoria, Samuel conçoit les sites web, les applications et les automatisations qui font gagner du temps aux entreprises. Spécialiste des outils WhatsApp et des intégrations sur mesure, il veille à ce que chaque solution soit fiable, rapide et simple à utiliser au quotidien.',
+    portfolio: '#',
+    linkedin: '#',
   },
   {
     name: 'Maria BAKEKOLO',
-    initials: 'MB',
+    photo: '/team-maria.webp',
     role: 'Directrice créative',
-    description: 'Contenu, design et image de marque.',
+    description:
+      'Directrice créative de Nexoria, Maria donne vie à l\u2019image des marques accompagnées par l\u2019entreprise. Contenus, identité visuelle, design graphique et montage vidéo : elle imagine des créations claires et soignées, pensées pour toucher le public et faire grandir chaque projet.',
+    portfolio: '#',
+    linkedin: '#',
   },
 ]
