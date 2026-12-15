@@ -1,33 +1,201 @@
 @import "tailwindcss";
 
+/* Design tokens — source unique pour tout le site (accueil + à propos) */
+@theme {
+  --color-cream: #fffdec;
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-line: #e3e0d4;
+  --color-muted: #55524a;
+  --color-accent: #6654c8;
+  --font-sans: "Inter", Arial, Helvetica, sans-serif;
+}
+
 :root {
-  font-family: Arial, Helvetica, sans-serif;
-  color: #111827;
-  background: #ffffff;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-cream);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background: var(--color-cream);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
 }
 
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
+@layer components {
+/* Conteneur unique du site */
+.site-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1120px;
+  padding-inline: 1.5rem;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+@media (min-width: 640px) {
+  .site-container {
+    padding-inline: 2rem;
+  }
 }
 
-button,
-a {
-  font-family: inherit;
+/* Boutons uniques — règle : fond blanc → texte noir ; fond noir → texte crème (y compris au survol) */
+.btn {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 1.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
 }
 
+.btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.btn-primary {
+  background: #000000;
+  color: var(--color-cream);
+  border: 1px solid #000000;
+}
+
+.btn-primary:hover {
+  background: var(--color-accent);
+  color: var(--color-cream);
+}
+
+.btn-outline {
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #000000;
+}
+
+.btn-outline:hover {
+  background: #000000;
+  color: var(--color-cream);
+}
+
+.btn-light {
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #ffffff;
+}
+
+.btn-light:hover {
+  background: #000000;
+  color: var(--color-cream);
+  border-color: #ffffff;
+}
+
+/* Sur-titre d'eyebrow de section */
+.eyebrow {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Carte blanche unique */
+.card {
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  transition: box-shadow 300ms ease;
+}
+
+.card:hover {
+  box-shadow: 0 12px 32px rgb(38 38 38 / 0.10);
+}
+
+/* Image éditoriale signature : coins haut-gauche et bas-droite arrondis */
+.img-leaf {
+  overflow: hidden;
+  border-radius:
+    clamp(56px, 9vw, 120px) 0 clamp(56px, 9vw, 120px) 0;
+}
+
+.img-leaf img {
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 700ms ease-out;
+}
+
+.img-leaf:hover img {
+  transform: scale(1.04);
+}
+
+/* Champs de formulaire uniques */
+.form-label {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.form-field {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  border: 1px solid #d5d5d5;
+  border-radius: 8px;
+  background: var(--color-paper);
+  padding-inline: 1rem;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--color-ink);
+  outline: none;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+textarea.form-field {
+  padding-block: 0.75rem;
+  resize: vertical;
+}
+
+.form-field:focus {
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 3px rgb(38 38 38 / 0.10);
+}
+
+.form-field::placeholder {
+  color: #8a877c;
+}
+} /* fin @layer components */
+
+/* Animation d'apparition unique (accueil + à propos) */
 @keyframes menu-in {
   from {
     opacity: 0;
@@ -54,6 +222,10 @@ a {
     transition-delay: 120ms;
   }
 
+  [data-reveal][data-reveal-delay='2'] {
+    transition-delay: 240ms;
+  }
+
   [data-reveal][data-revealed='true'] {
     opacity: 1;
     transform: translateY(0);
@@ -76,5 +248,10 @@ a {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
   }
 }
