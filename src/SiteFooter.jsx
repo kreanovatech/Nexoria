@@ -91,6 +91,11 @@ function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link to="/assistant" className="transition-colors hover:text-ink">
+                Assistant
+              </Link>
+            </li>
+            <li>
               <Link to="/contact" className="transition-colors hover:text-ink">
                 Contact
               </Link>

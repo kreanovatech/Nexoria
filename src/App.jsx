@@ -1,7 +1,9 @@
 import AboutPage from './AboutPage.jsx'
 import SiteFooter from './SiteFooter.jsx'
 import SiteHeader from './SiteHeader.jsx'
+import AssistantWidget from './components/AssistantWidget.jsx'
 import { ScrollProgress } from './components/Motion.jsx'
+import AssistantPage from './pages/AssistantPage.jsx'
 import ContactPage from './pages/ContactPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import { LegalPage, NotFoundPage, PrivacyPage } from './pages/LegalPages.jsx'
@@ -16,6 +18,7 @@ const routeTitles = {
   '/apropos': 'À propos de Nexoria — Équipe, mission et méthode',
   '/services': 'Services & Offres — Nexoria Congo-Brazzaville',
   '/realisations': 'Savoir-faire & Cas d’usage — Nexoria',
+  '/assistant': 'Assistant Nexoria — Poser une question',
   '/contact': 'Contact & Démarrer un projet — Nexoria',
   '/mentions-legales': 'Mentions légales — Nexoria',
   '/confidentialite': 'Politique de confidentialité — Nexoria',
@@ -36,6 +39,8 @@ function AppShell() {
         return <ServicesPage />
       case '/realisations':
         return <ShowcasePage />
+      case '/assistant':
+        return <AssistantPage />
       case '/contact':
         return <ContactPage />
       case '/mentions-legales':
@@ -55,6 +60,7 @@ function AppShell() {
         {renderPage()}
       </main>
       <SiteFooter />
+      <AssistantWidget />
     </div>
   )
 }

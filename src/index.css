@@ -435,6 +435,19 @@ p {
   }
 }
 
+@keyframes typing-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .page-transition {
     animation: page-in 520ms var(--ease-apple) both;
@@ -446,6 +459,10 @@ p {
 
   .panel-swap {
     animation: panel-swap 420ms var(--ease-apple) both;
+  }
+
+  .typing-dot {
+    animation: typing-dot 1.2s ease-in-out infinite;
   }
 
   [data-reveal] {
