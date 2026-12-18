@@ -1,6 +1,6 @@
 const socials = [
-  { name: 'LinkedIn', icon: <span className="text-[20px] font-bold">in</span> },
-  { name: 'Facebook', icon: <span className="text-[26px] font-bold">f</span> },
+  { name: 'LinkedIn', icon: <span className="text-h4">in</span> },
+  { name: 'Facebook', icon: <span className="text-h4">f</span> },
   {
     name: 'Instagram',
     icon: (
@@ -38,7 +38,7 @@ function SiteFooter() {
             alt=""
             className="h-14 w-14 shrink-0 sm:h-[68px] sm:w-[68px]"
           />
-          <div className="text-[16px] leading-[1.75] sm:text-[17px]">
+          <div className="text-body">
             <p className="font-semibold">
               <a
                 href="mailto:nexoria.contact@gmail.com"
@@ -67,7 +67,7 @@ function SiteFooter() {
       </div>
 
       <div className="border-t border-line">
-        <div className="site-container flex flex-col gap-1 py-5 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="site-container text-footer flex flex-col gap-1 py-5 text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} Nexoria. Tous droits réservés.</p>
           <p>Brazzaville, Congo-Brazzaville</p>
         </div>

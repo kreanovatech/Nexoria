@@ -14,7 +14,7 @@ function SiteHeader({ currentPath }) {
       <div className="site-container grid h-[72px] grid-cols-[1fr_auto_1fr] items-center gap-2 sm:h-20">
         <nav
           aria-label="Navigation principale"
-          className="hidden items-center gap-6 text-[15px] font-medium lg:flex xl:gap-8"
+          className="text-nav hidden items-center gap-6 lg:flex xl:gap-8"
         >
           {navigation.map(([label, href]) => {
             const isCurrent = href === currentPath
@@ -73,7 +73,7 @@ function SiteHeader({ currentPath }) {
 
         <a
           href="/#contact"
-          className="btn btn-primary hidden min-h-11 justify-self-end px-5 text-sm lg:inline-flex"
+          className="btn btn-primary hidden min-h-11 justify-self-end px-5 lg:inline-flex"
         >
           Démarrer un projet
         </a>
@@ -96,7 +96,7 @@ function SiteHeader({ currentPath }) {
                   href={href}
                   aria-current={isCurrent ? 'page' : undefined}
                   onClick={() => setIsMenuOpen(false)}
-                  className={`border-b border-line py-3 text-base last:border-0 ${
+                  className={`text-nav border-b border-line py-3 last:border-0 ${
                     isCurrent ? 'font-semibold text-accent' : ''
                   }`}
                 >
