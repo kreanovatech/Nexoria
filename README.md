@@ -52,3 +52,19 @@ npm run dev
 | `npm run build` | Génère la version de production dans `dist/`. |
 | `npm run preview` | Prévisualise localement la version de production. |
 | `npm run lint` | Vérifie le code avec ESLint. |
+
+## Agent IA intégré (OpenRouter via `/api/chat`)
+
+L’assistant conversationnel (widget flottant et page `/assistant`) est connecté directement à **OpenRouter** via le handler serveur `api/chat.js`, sans passer par n8n.
+
+1. Renseignez votre clé OpenRouter dans `.env.local` (en local) :
+
+```env
+OPENROUTER_API_KEY=sk-or-v1-...
+OPENROUTER_MODEL=openai/gpt-4o-mini
+```
+
+2. **En local**, `npm run dev` expose automatiquement `POST /api/chat` grâce au middleware intégré dans `vite.config.js`.
+3. **En production** (ex. Vercel), `api/chat.js` est exécuté automatiquement en tant que fonction serverless : ajoutez simplement `OPENROUTER_API_KEY` (et optionnellement `OPENROUTER_MODEL` / `OPENROUTER_SITE_URL`) dans les variables d’environnement de votre hébergeur.
+
+> Sécurité : ne préfixez jamais `OPENROUTER_API_KEY` par `VITE_`, afin que la clé reste strictement côté serveur et ne soit pas exposée dans le navigateur.
