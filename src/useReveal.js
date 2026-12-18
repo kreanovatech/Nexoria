@@ -1,15 +1,20 @@
 import { useEffect } from 'react'
 
-// Animation d'apparition au scroll, commune à l'accueil et à la page À propos.
-export default function useReveal() {
+// Animation d'apparition au scroll, réinitialisée à chaque navigation SPA.
+export default function useReveal(triggerKey = '') {
   useEffect(() => {
-    const elements = document.querySelectorAll('[data-reveal]')
+    const elements = Array.from(document.querySelectorAll('[data-reveal]'))
+    if (elements.length === 0) return undefined
 
-    if (!('IntersectionObserver' in window)) {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
+    if (prefersReduced || !('IntersectionObserver' in window)) {
       elements.forEach((element) => {
         element.dataset.revealed = 'true'
       })
-      return
+      return undefined
     }
 
     const observer = new IntersectionObserver(
@@ -21,10 +26,20 @@ export default function useReveal() {
           }
         })
       },
-      { threshold: 0.12 },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' },
     )
 
-    elements.forEach((element) => observer.observe(element))
+    elements.forEach((element) => {
+      const rect = element.getBoundingClientRect()
+      if (rect.top < window.innerHeight * 0.96) {
+        window.requestAnimationFrame(() => {
+          element.dataset.revealed = 'true'
+        })
+      } else {
+        observer.observe(element)
+      }
+    })
+
     return () => observer.disconnect()
-  }, [])
+  }, [triggerKey])
 }
