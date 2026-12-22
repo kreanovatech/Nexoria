@@ -1,30 +1,27 @@
-import { useState } from 'react'
 import { siteInfo } from './content.js'
 import { Link } from './router.jsx'
 
 const socials = [
-  { name: 'LinkedIn', icon: <span className="text-h4">in</span> },
-  { name: 'Facebook', icon: <span className="text-h4">f</span> },
   {
-    name: 'Instagram',
+    name: 'LinkedIn',
+    href: siteInfo.socials.linkedin,
+    icon: <span className="text-h4">in</span>,
+  },
+  {
+    name: 'Facebook',
+    href: siteInfo.socials.facebook,
+    icon: <span className="text-h4">f</span>,
+  },
+  {
+    name: 'TikTok',
+    href: siteInfo.socials.tiktok,
     icon: (
       <svg
         aria-hidden="true"
         viewBox="0 0 24 24"
-        className="h-4 w-4 fill-none stroke-current stroke-[1.8]"
+        className="h-4 w-4 fill-current"
       >
-        <rect x="3" y="3" width="18" height="18" rx="5" />
-        <circle cx="12" cy="12" r="4" />
-        <circle cx="17.5" cy="6.5" r="0.8" className="fill-current stroke-none" />
-      </svg>
-    ),
-  },
-  {
-    name: 'YouTube',
-    icon: (
-      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4">
-        <rect x="2" y="5" width="20" height="14" rx="4" className="fill-current" />
-        <path d="M10 9v6l5-3z" className="fill-cream" />
+        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.34 0 .66.06.96.16V9.01a6.33 6.33 0 0 0-.96-.08A6.34 6.34 0 0 0 3.15 15.27a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.76a8.28 8.28 0 0 0 4.85 1.56V6.87a4.83 4.83 0 0 1-1.09-.18z" />
       </svg>
     ),
   },
@@ -32,12 +29,6 @@ const socials = [
 
 function SiteFooter() {
   const year = new Date().getFullYear()
-  const [socialNotice, setSocialNotice] = useState('')
-
-  function handleSocialClick(name) {
-    setSocialNotice(`Profil ${name} bientôt disponible — ${siteInfo.email}`)
-    window.setTimeout(() => setSocialNotice(''), 3000)
-  }
 
   return (
     <footer className="border-t border-line bg-stone">
@@ -123,25 +114,18 @@ function SiteFooter() {
           <p className="eyebrow mb-4 text-ink">Suivre</p>
           <div className="flex items-center gap-2">
             {socials.map((social) => (
-              <button
+              <a
                 key={social.name}
-                type="button"
-                onClick={() => handleSocialClick(social.name)}
-                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-ink/25 bg-paper text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-                aria-label={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-ink/25 bg-paper text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                aria-label={`${social.name} (nouvel onglet)`}
               >
                 {social.icon}
-              </button>
+              </a>
             ))}
           </div>
-          {socialNotice && (
-            <p
-              role="status"
-              className="menu-entry mt-3 max-w-[260px] text-xs text-muted md:text-right"
-            >
-              {socialNotice}
-            </p>
-          )}
         </div>
       </div>
 
