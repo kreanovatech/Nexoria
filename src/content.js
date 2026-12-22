@@ -9,6 +9,11 @@ export const siteInfo = {
   addressLine2: 'Plateau ville, Brazzaville',
   country: 'République du Congo',
   region: 'Congo-Brazzaville et Afrique centrale',
+  socials: {
+    linkedin: 'https://www.linkedin.com/in/nexoria-it-000a28455',
+    facebook: 'https://www.facebook.com/profile.php?id=61597561946334',
+    tiktok: 'https://www.tiktok.com/@nexoria.congo',
+  },
 }
 
 export const marqueeItems = [
