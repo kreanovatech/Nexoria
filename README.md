@@ -27,7 +27,7 @@ Nous travaillons notamment avec :
 
 ## Contact
 
-Pour discuter de votre projet, écrivez-nous à [nexoria.contact@gmail.com](mailto:nexoria.contact@gmail.com) ou retrouvez-nous au 30 rue Bernar Mampouya, Plateau ville, Brazzaville.
+Pour discuter de votre projet, écrivez-nous à [nexoriacongo@gmail.com](mailto:nexoriacongo@gmail.com) ou retrouvez-nous au 30 rue Bernar Mampouya, Plateau ville, Brazzaville.
 
 Le formulaire du site prépare un e-mail avec vos coordonnées, le service choisi et la description de votre besoin. Il ouvre votre logiciel de messagerie par défaut ; vous devez ensuite envoyer le message.
 

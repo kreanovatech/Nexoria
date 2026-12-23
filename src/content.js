@@ -4,7 +4,7 @@
 export const siteInfo = {
   name: 'Nexoria',
   tagline: 'Création et technique, un seul interlocuteur',
-  email: 'nexoria.contact@gmail.com',
+  email: 'nexoriacongo@gmail.com',
   addressLine1: '30 rue Bernar Mampouya',
   addressLine2: 'Plateau ville, Brazzaville',
   country: 'République du Congo',
